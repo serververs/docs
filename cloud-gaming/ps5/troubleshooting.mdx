@@ -1,0 +1,75 @@
+---
+title: "Problems & fixes"
+description: "Fixes for common PS5 Cloud issues: pairing, PIN, lag, on-screen buttons and reWASD keyboard setup."
+icon: "wrench"
+---
+
+## Connecting & pairing
+
+<AccordionGroup>
+  <Accordion title="The PIN didn't work / it says “Pairing failed”">
+    The code expires quickly. In Moonlight tap **Serververse** again to get a new code and enter it right away in the **Moonlight connect** box on your service page.
+  </Accordion>
+  <Accordion title="Moonlight says “A pairing session with this uniqueid already exists (409)”">
+    1. In Moonlight, press and hold **Serververse** → **Delete PC**.
+    2. Tap **+** and add the address again.
+    3. Tap Serververse once, then enter the **new** 4-digit code on our website. Don't tap Serververse repeatedly while the code is showing.
+  </Accordion>
+  <Accordion title="I don't see the address or PIN box on the website">
+    They only appear while your booked time is live. Before that, the box shows your upcoming booking. Refresh the page when your slot starts.
+  </Accordion>
+  <Accordion title="It says “Console is starting up or offline”">
+    Wait a minute: the page refreshes by itself. If it stays like this for more than 2 minutes, [open a support ticket](https://store.serververs.com/tickets) with your service number.
+  </Accordion>
+  <Accordion title="Moonlight shows only “Serververse” and no PS5 tile">
+    You're not paired yet. Follow steps 3–4 of [How to connect](/cloud-gaming/ps5#how-to-connect-at-your-booked-time).
+  </Accordion>
+  <Accordion title="I see a black “Starting your PS5 session” screen">
+    That's normal for 10–20 seconds while the PS5 connects. Then the PS5 Home screen appears.
+  </Accordion>
+</AccordionGroup>
+
+## Picture & lag
+
+<AccordionGroup>
+  <Accordion title="Lag or blurry picture: choose Smooth or HD quality">
+    1. On your service page, in the **Moonlight connect** box, pick **Smooth · 720p** (lowest lag, default) or **HD · 1080p** (sharper, needs 20+ Mbps on a cable or 5 GHz Wi-Fi).
+    2. Match it in Moonlight ⚙️ Settings: Smooth → **720p, 60 FPS, 10 Mbps**. HD → **1080p, 60 FPS, 20 Mbps**. Also turn **V-Sync off** and **Frame pacing off**.
+    3. If you change it while playing, quit in Moonlight and tap **PS5** again.
+    4. Still laggy? Use Smooth, close downloads/streams on your network, and use a cable or 5 GHz Wi-Fi.
+  </Accordion>
+  <Accordion title="“Slow connection” warning, lag or the stream disconnects">
+    In Moonlight lower the bitrate to **5–6 Mbps** and resolution to **720p**. Move closer to your router or use 5 GHz Wi-Fi or a cable, and pause downloads or streaming on the same network.
+  </Accordion>
+  <Accordion title="I can't see the on-screen buttons">
+    1. Close the stream and go back to Moonlight's main screen.
+    2. Tap **⚙️ Settings** (top right) and scroll down to the **On-screen Controls** section.
+    3. Android: turn on **Show on-screen controls**. iPhone/iPad: set **On-screen controls** to **Auto** or **Full**.
+    4. Connect again. The buttons hide automatically when a real controller is connected, so turn the controller off if you want the on-screen buttons.
+  </Accordion>
+</AccordionGroup>
+
+## Keyboard & mouse (reWASD)
+
+<AccordionGroup>
+  <Accordion title="reWASD is ON but my keys / mouse do nothing in the game">
+    1. **Restart your PC** if you haven't since installing reWASD. This is the most common cause.
+    2. In reWASD click the Xbox icon at the top and pick **Xbox 360** as the virtual controller, then Save → Apply to Slot 1.
+    3. Turn off any real controller so Moonlight uses the reWASD one.
+    4. Check it works: press the **Windows key**, type **joy.cpl**, Enter. You should see **Xbox 360 Controller for Windows**; press W and move the mouse and the bars should move.
+    5. Then disconnect and reconnect in Moonlight.
+  </Accordion>
+  <Accordion title="Mouse doesn't move the camera / “This sub-config won't work for the current device”">
+    1. Your keyboard and mouse aren't grouped, or the group isn't selected.
+    2. Click the group button (bottom right) → make a group with your keyboard + mouse.
+    3. Click that group in the bottom bar, open your PS5 profile, then **Save** → **Apply to Slot 1**.
+  </Accordion>
+  <Accordion title="Keys do nothing in the game">
+    1. Check the bottom right of reWASD shows **"PS5: … active"**. If not, press **Apply to Slot 1**.
+    2. Make sure you restarted the PC after installing.
+    3. Click inside the Moonlight window so it has focus.
+    4. In Moonlight, disconnect and connect again so it sees the virtual controller.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? [Open a support ticket](https://store.serververs.com/tickets) and include your service number.
