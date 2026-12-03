@@ -56,10 +56,16 @@
           {
             "group": "Cloud Gaming",
             "pages": [
-              "cloud-gaming/ps5/index",
-              "cloud-gaming/ps5/devices",
-              "cloud-gaming/ps5/controls",
-              "cloud-gaming/ps5/troubleshooting"
+              {
+                "group": "PS5 Guide",
+                "icon": "playstation",
+                "pages": [
+                  "cloud-gaming/ps5/index",
+                  "cloud-gaming/ps5/devices",
+                  "cloud-gaming/ps5/controls",
+                  "cloud-gaming/ps5/troubleshooting"
+                ]
+              }
             ]
           },
           {
