@@ -54,6 +54,15 @@
             ]
           },
           {
+            "group": "Cloud Gaming",
+            "pages": [
+              "cloud-gaming/ps5/index",
+              "cloud-gaming/ps5/devices",
+              "cloud-gaming/ps5/controls",
+              "cloud-gaming/ps5/troubleshooting"
+            ]
+          },
+          {
             "group": "Labs",
             "pages": [
               "labs/ip-transit/begin",
