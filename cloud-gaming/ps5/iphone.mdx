@@ -1,0 +1,95 @@
+---
+title: "iPhone & iPad setup"
+sidebarTitle: "iPhone & iPad"
+description: "Moonlight on iPhone and iPad needs a one-time WireGuard setup to reach our PS5. Takes about a minute."
+icon: "apple"
+---
+
+Seeing **"Moonlight only supports adding PCs on your local network on iOS"**? That's an Apple rule. Moonlight on iPhone and iPad can only add computers on your own network. We give every account a private **WireGuard** connection that makes our PS5 look local to your device, so Moonlight lets you add it.
+
+<Info>
+You only set this up **once**. After that, turn the tunnel on before each session. Android, PC, Mac and TV players don't need this. They use the normal address shown on the Cloud Gaming page.
+</Info>
+
+## One-time setup
+
+Do this **before** your booked slot starts.
+
+<Steps>
+  <Step title="Install the apps">
+    Install [WireGuard](https://apps.apple.com/app/wireguard/id1441195209) and [Moonlight Game Streaming](https://apps.apple.com/app/moonlight-game-streaming/id1000551566) from the App Store. Both are free.
+  </Step>
+  <Step title="Our website: get your profile">
+    On your iPhone or iPad, log in at **store.serververs.com** → **Cloud Gaming** → tap **Playing on iPhone or iPad?** → **Download profile**.
+
+    When asked how to open the file, pick **WireGuard**. If the page is open on a computer instead, open WireGuard on your phone → **+** → **Create from QR code** and scan the QR code on the page.
+  </Step>
+  <Step title="WireGuard: allow and save">
+    WireGuard shows a tunnel called **Serververse-PS5**. Tap **Allow** when iOS asks to add VPN configurations.
+  </Step>
+</Steps>
+
+<Warning>
+Your profile is **personal and linked to your account**. Don't share the file or QR code with anyone.
+</Warning>
+
+## Every session
+
+<Steps>
+  <Step title="Turn the tunnel on">
+    Open **WireGuard** and switch **Serververse-PS5** on. A **VPN** badge appears at the top of your screen.
+  </Step>
+  <Step title="Moonlight: add the host (first time only)">
+    Tap **+** → **Add Host Manually** and enter:
+
+    ```text
+    10.65.94.2
+    ```
+
+    Use this address on iPhone and iPad, not the one shown on the Cloud Gaming page. A computer called **Serververse** appears with a 🔒 lock.
+  </Step>
+  <Step title="Pair with your PIN">
+    Tap **Serververse**. Moonlight shows a **4-digit code**. Leave that screen open, type the code into the **PIN box** on the Cloud Gaming page and press **Pair**. Moonlight unlocks by itself. You only pair once per device.
+  </Step>
+  <Step title="Play">
+    Tap **Serververse**, then **PS5**. You see a short "Starting your PS5 session" screen, then the PS5 Home screen. When you're done, you can switch the tunnel off in WireGuard.
+  </Step>
+</Steps>
+
+<Note>
+The tunnel only carries the game stream. Your other apps and browsing keep using your normal internet, and it doesn't change your speed.
+</Note>
+
+## Best settings for iPhone and iPad
+
+In Moonlight **⚙️ Settings**:
+
+| Setting | Wi-Fi | Mobile data |
+| --- | --- | --- |
+| Resolution | 720p (1080p on iPad for HD) | 720p |
+| Frame rate | 60 FPS (30 FPS for HD) | 60 FPS |
+| Bitrate | 8–15 Mbps | 5 Mbps |
+| V-Sync / Frame pacing | Off | Off |
+
+For controls, see [Set up your device](/cloud-gaming/ps5/devices).
+
+## Problems
+
+<AccordionGroup>
+  <Accordion title="Moonlight still says it only supports PCs on your local network">
+    The tunnel is off. Open **WireGuard**, switch **Serververse-PS5** on, then add **10.65.94.2** again in Moonlight.
+  </Accordion>
+  <Accordion title="Serververse shows as offline or won't connect">
+    1. Check your slot has started. The connection only opens during your booked time.
+    2. In WireGuard, check that **Serververse-PS5** is on and **Latest handshake** shows a recent time.
+    3. Switch the tunnel off and on, then try again.
+  </Accordion>
+  <Accordion title="I don't see 'Playing on iPhone or iPad?' on the website">
+    You need an active PS5 Cloud service on your account. [Book a session](https://store.serververs.com/products/cloud-gaming/ps5-cloud-console) first, then open **Cloud Gaming** again.
+  </Accordion>
+  <Accordion title="I got a new phone or deleted the tunnel">
+    Just download the profile again from the Cloud Gaming page. It's the same profile, so nothing else changes.
+  </Accordion>
+</AccordionGroup>
+
+Still stuck? Open a ticket on [our Discord](https://discord.gg/pXmG5CuveT) or see [Problems & fixes](/cloud-gaming/ps5/troubleshooting).
