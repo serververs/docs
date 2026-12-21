@@ -1,0 +1,84 @@
+---
+title: "Terminal"
+description: "Run commands inside your site from the panel: Composer, php artisan, WP-CLI-style tasks, npm, git and the MySQL client."
+---
+
+Every PHP, WordPress, WooCommerce and Node.js site has a **Terminal** tab in the [Serververse Web panel](https://web.serververs.com). It runs commands inside your site, in its own files and as its own user, with the same limits as the site.
+
+## Turning it on
+
+The Terminal works as soon as a site starts. Sites created **before 21 December 2026** need **one restart** first: open the site and click **Restart** at the top of its page. If the Terminal says it can't reach the site, restart it once.
+
+## How it works
+
+- Type a command and press **Enter**. Output appears when it finishes (and while it runs).
+- Commands start in `/home/container` (your site's root). `cd` is remembered between commands.
+- **↑ / ↓** go through your previous commands; `clear` empties the window.
+- Each command can run for **up to 15 minutes**.
+- Commands can't ask you questions: add flags like `--force`, `-n` or `--no-interaction`.
+- Everything you run is recorded in your account's **Activity log**.
+
+## What's installed
+
+| Site type | Tools |
+| --- | --- |
+| PHP, WordPress, WooCommerce | PHP 8.3 (CLI), Composer 2, git, unzip, `mysql` / `mysqldump` (MariaDB client), curl |
+| Node.js | Node.js 22, npm, git, curl |
+
+Your site's database details are available as `$DB_HOST`, `$DB_NAME`, `$DB_USER` and `$DB_PASSWORD`.
+
+## Useful commands
+
+<Tabs>
+  <Tab title="Laravel">
+    ```bash
+    cd laravel && composer install --no-dev --optimize-autoloader
+    cd laravel && php artisan migrate --force
+    cd laravel && php artisan optimize
+    cd laravel && php artisan optimize:clear
+    ```
+    Full guide: [Laravel](/web/laravel).
+  </Tab>
+  <Tab title="PHP">
+    ```bash
+    php -v
+    php -m                       # loaded extensions
+    php public_html/script.php   # run a script
+    composer require vendor/package
+    ```
+  </Tab>
+  <Tab title="Database">
+    ```bash
+    mysql -h "$DB_HOST" -u "$DB_USER" -p"$DB_PASSWORD" "$DB_NAME" < dump.sql
+    mysqldump -h "$DB_HOST" -u "$DB_USER" -p"$DB_PASSWORD" "$DB_NAME" | gzip > backup.sql.gz
+    mysql -h "$DB_HOST" -u "$DB_USER" -p"$DB_PASSWORD" "$DB_NAME" -e "SHOW TABLES"
+    ```
+    More: [Databases](/web/databases).
+  </Tab>
+  <Tab title="Files">
+    ```bash
+    ls -la public_html
+    du -sh *                     # what uses the space
+    tar -czf site.tar.gz public_html
+    unzip upload.zip -d public_html
+    ```
+  </Tab>
+  <Tab title="Node.js">
+    ```bash
+    node -v
+    npm ci
+    npm run build
+    ```
+    Restart the site afterwards to load the new build.
+  </Tab>
+</Tabs>
+
+## Things it doesn't do
+
+- **Interactive programs** (`nano`, `top`, `mysql` without a query, prompts) don't work. Edit files in the **File manager** instead.
+- **Root / sudo** and installing system packages aren't available. Need a tool that's missing? Open a ticket and tell us what for.
+- For **scheduled** commands, use **Cron jobs**.
+
+<Info>
+  Something not working? Open a ticket from the [store](https://store.serververs.com) with the command and its output.
+</Info>

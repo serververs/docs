@@ -44,6 +44,10 @@
             "group": "Web",
             "pages": [
               "web/index",
+              "web/start",
+              "web/laravel",
+              "web/databases",
+              "web/terminal",
               "email/index"
             ]
           },

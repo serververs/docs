@@ -1,0 +1,171 @@
+---
+title: "Laravel"
+description: "Deploy a Laravel app on Serververse web hosting: upload, Composer, .env, database, migrations, scheduler, queues and storage."
+---
+
+Laravel runs on every Serververse web hosting plan, Web Basic included. You get PHP 8.3, Composer, the MySQL client and a [Terminal](/web/terminal) in the panel to run `php artisan`.
+
+## Before you start
+
+- A **PHP** site in the [Serververse Web panel](https://web.serververs.com) (**Sites → New site → PHP**).
+- A **database** for it: **Databases → + New database**, attached to that site.
+- Your Laravel project on your computer or in a Git repository.
+
+## 1. Folder layout
+
+Your site's files live in `/home/container`. Visitors are served from `/home/container/public_html`.
+
+Keep the app **outside** `public_html` so your `.env` and code are never downloadable:
+
+```text
+/home/container
+├── laravel/            ← your whole Laravel project (app, bootstrap, config, vendor, .env …)
+└── public_html/        ← the contents of laravel/public (index.php, .htaccess, build/, favicon …)
+```
+
+Then edit `public_html/index.php` so it finds the app:
+
+```php
+require __DIR__.'/../laravel/vendor/autoload.php';
+
+$app = require_once __DIR__.'/../laravel/bootstrap/app.php';
+```
+
+<Tip>
+  On Laravel 11 and 12, `index.php` also checks `storage/framework/maintenance.php`; change that path to `__DIR__.'/../laravel/storage/framework/maintenance.php'` too.
+</Tip>
+
+## 2. Upload the code
+
+Pick one:
+
+- **SFTP:** connect with the details on your site's page (host `edge.srvx.dev`) and upload `laravel/` and the contents of `public/` as above. You can skip `vendor/` and `node_modules/`.
+- **File manager:** upload a `.zip` of your project to `/home/container`, then use **Extract**.
+- **Git:** in the [Terminal](/web/terminal):
+
+  ```bash
+  git clone https://github.com/you/your-app.git laravel
+  ```
+
+  For a private repository, use a [GitHub token](https://github.com/settings/tokens) in the URL or deploy with SFTP.
+
+## 3. Install dependencies
+
+In the Terminal:
+
+```bash
+cd laravel && composer install --no-dev --optimize-autoloader
+```
+
+If your app uses Vite or Mix, build the assets on your computer (`npm run build`) and upload `public/build` into `public_html/build`.
+
+## 4. Configure `.env`
+
+Copy `.env.example` to `.env` (in the File manager or `cd laravel && cp .env.example .env`) and set:
+
+```ini
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://yourdomain.com
+
+DB_CONNECTION=mysql
+DB_HOST=172.18.0.1
+DB_PORT=3306
+DB_DATABASE=sv_xxxxxxxxxx
+DB_USERNAME=sv_xxxxxxxxxx
+DB_PASSWORD=your-database-password
+```
+
+Take the database name, user and password from **Databases** (choose **New password** if you need to see a password again). Then:
+
+```bash
+cd laravel && php artisan key:generate --force
+```
+
+<Info>
+  Your site also receives the first database's details as environment variables (`DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`), so you can use them in `.env` scripts or the Terminal.
+</Info>
+
+## 5. Database: import or migrate
+
+**Fresh app:** run the migrations (and seeders if you use them):
+
+```bash
+cd laravel && php artisan migrate --force
+cd laravel && php artisan db:seed --force
+```
+
+**Moving an existing app:** import its data instead. See [Databases](/web/databases) for exporting from your old host and importing here.
+
+## 6. Storage and caches
+
+```bash
+cd laravel && php artisan storage:link
+cd laravel && php artisan optimize
+```
+
+`storage:link` creates `laravel/public/storage`. Because your public files live in `public_html`, also link it there once:
+
+```bash
+ln -sfn /home/container/laravel/storage/app/public /home/container/public_html/storage
+```
+
+After every deploy, run `php artisan optimize` again. If something looks stale, clear the caches with `php artisan optimize:clear`.
+
+## 7. Scheduler and queues
+
+Add these under your site's **Cron jobs**:
+
+| Name | Schedule | Command |
+| --- | --- | --- |
+| Laravel scheduler | `* * * * *` | `cd /home/container/laravel && php artisan schedule:run` |
+| Queue worker | `* * * * *` | `cd /home/container/laravel && php artisan queue:work --stop-when-empty --max-time=55` |
+
+The queue job processes waiting jobs every minute and exits, so it never piles up.
+
+## 8. Connect your domain
+
+Open your site, add your domain and create the DNS record the panel shows. SSL is issued automatically. Set `APP_URL` to the same address. See [Getting Started](/web/start#5-connect-your-domain).
+
+## Deploying updates
+
+```bash
+cd laravel && git pull
+cd laravel && composer install --no-dev --optimize-autoloader
+cd laravel && php artisan migrate --force
+cd laravel && php artisan optimize
+```
+
+## Troubleshooting
+
+### 500 error or a blank page
+
+Check `laravel/storage/logs/laravel.log` in the File manager, or run:
+
+```bash
+tail -n 50 laravel/storage/logs/laravel.log
+```
+
+Temporarily set `APP_DEBUG=true` to see the error in the browser, and turn it off again afterwards.
+
+### "No application encryption key has been specified"
+
+Run `cd laravel && php artisan key:generate --force`.
+
+### "SQLSTATE[HY000] [2002] Connection refused" or "Access denied"
+
+Check `DB_HOST=172.18.0.1`, and that the database name, user and password match **Databases**.
+
+### "Class not found" or missing vendor
+
+Run `cd laravel && composer install --no-dev --optimize-autoloader`.
+
+### Permission errors in storage
+
+```bash
+chmod -R ug+rwX laravel/storage laravel/bootstrap/cache
+```
+
+<Info>
+  Stuck? Open a ticket from the [store](https://store.serververs.com) with the Terminal output or the last lines of `laravel.log`.
+</Info>

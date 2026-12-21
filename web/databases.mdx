@@ -1,0 +1,108 @@
+---
+title: "Databases"
+description: "Create MariaDB/MySQL databases, connect your app, export and import SQL dumps, and move a database from another host."
+---
+
+Every web hosting plan includes MariaDB (MySQL-compatible) databases. You manage them in the [Serververse Web panel](https://web.serververs.com) under **Databases**.
+
+## Create a database
+
+1. Go to **Databases → + New database**.
+2. Choose the site that will use it and, if you like, a label (for example `shop`).
+3. Copy the password shown: it is displayed **once**. If you lose it, choose **New password** (the site restarts to pick it up).
+
+WordPress and WooCommerce sites get their database automatically.
+
+## Connect your app
+
+| Setting | Value |
+| --- | --- |
+| Host | `172.18.0.1` |
+| Port | `3306` |
+| Database | the name shown in **Databases** (`sv_…`) |
+| User | same as the database name |
+| Password | the one you copied, or a new one |
+
+Your site also receives its first database as environment variables: `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`.
+
+<Info>
+  Databases are only reachable from your sites, not from the internet. To work on the data, use **Export / Import** below or the `mysql` client in the [Terminal](/web/terminal).
+</Info>
+
+## Export (backup or download)
+
+Click **Export** next to a database. You get a compressed dump, `name-YYYY-MM-DD.sql.gz`, with all tables, data, views, triggers and routines.
+
+From the Terminal instead:
+
+```bash
+mysqldump -h "$DB_HOST" -u "$DB_USER" -p"$DB_PASSWORD" --single-transaction "$DB_NAME" | gzip > backup.sql.gz
+```
+
+Your sites are also backed up automatically every day under **Backups**.
+
+## Import a dump
+
+1. Click **Import** next to the database.
+2. Choose a `.sql` or `.sql.gz` file (up to **100 MB**; compress bigger dumps with gzip).
+3. Tables in the file **replace** tables with the same name; other tables are left alone.
+
+<Tip>
+  Lines from the old server that would fail here are skipped automatically: `USE old_name;`, `CREATE DATABASE …` and `DEFINER=…`. You don't need to edit the dump.
+</Tip>
+
+### Bigger than 100 MB
+
+Upload the dump to your site with SFTP or the File manager (outside `public_html`), then run in the Terminal:
+
+```bash
+mysql -h "$DB_HOST" -u "$DB_USER" -p"$DB_PASSWORD" "$DB_NAME" < dump.sql
+# or, compressed:
+gunzip -c dump.sql.gz | mysql -h "$DB_HOST" -u "$DB_USER" -p"$DB_PASSWORD" "$DB_NAME"
+```
+
+Delete the dump file afterwards.
+
+## Moving a database from another host
+
+First export it where it is now:
+
+<Tabs>
+  <Tab title="phpMyAdmin (cPanel, Hostinger…)">
+    1. Open phpMyAdmin and select your database on the left.
+    2. Click **Export**, keep **Quick** and **SQL**, then **Export** (or **Go**).
+    3. You get a `.sql` file.
+  </Tab>
+  <Tab title="Command line">
+    ```bash
+    mysqldump -u USER -p --single-transaction --routines --triggers DATABASE > dump.sql
+    gzip dump.sql   # optional: makes dump.sql.gz, much smaller
+    ```
+  </Tab>
+  <Tab title="Laragon / XAMPP / WAMP">
+    Open phpMyAdmin from the app (usually `http://localhost/phpmyadmin`) and follow the phpMyAdmin steps, or use **Database → Export** in HeidiSQL (Laragon).
+  </Tab>
+  <Tab title="TablePlus / Workbench / DBeaver">
+    Use **Export** / **Data Export** / **Dump** on the database and save it as a `.sql` file.
+  </Tab>
+</Tabs>
+
+Then [import it](#import-a-dump) here, and update your app's settings to the [new connection details](#connect-your-app).
+
+## Common issues
+
+### Import stops with "Access denied for user"
+
+The dump tries to write to a different database by its full name (`otherdb.table`). Remove that prefix in the file, or export it again without it.
+
+### "Unknown collation: utf8mb4_0900_ai_ci"
+
+The dump comes from MySQL 8. Replace `utf8mb4_0900_ai_ci` with `utf8mb4_unicode_ci` in the file (any text editor or `sed -i 's/utf8mb4_0900_ai_ci/utf8mb4_unicode_ci/g' dump.sql`) and import again.
+
+### "MySQL server has gone away" or the upload times out
+
+Compress the file to `.sql.gz`, or use the [Terminal method](#bigger-than-100-mb).
+
+### The import seems to hang
+
+Large imports can keep running after the page gives up waiting. Refresh **Databases** after a few minutes: the size updates when it's done.

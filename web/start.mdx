@@ -47,7 +47,7 @@ Pick what suits you:
 - **GitHub:** for Node.js, PHP and static sites, paste your repository when creating the site, or connect it later from the site page. Every push deploys automatically.
 - **WordPress / WooCommerce:** finish the setup on the link the panel shows, then manage everything from WordPress.
 
-Need a database? Create one under **Databases** (MariaDB/MySQL). WordPress sites get theirs automatically. Each database has **Export** (downloads a `.sql.gz` backup) and **Import** (loads a `.sql` or `.sql.gz` file, up to 100 MB).
+Need a database? Create one under **Databases** (MariaDB/MySQL). WordPress sites get theirs automatically. Each database has **Export** (downloads a `.sql.gz` backup) and **Import** (loads a `.sql` or `.sql.gz` file, up to 100 MB). See [Databases](/web/databases).
 
 ## Terminal
 
@@ -60,10 +60,10 @@ mysql -h "$DB_HOST" -u "$DB_USER" -p"$DB_PASSWORD" "$DB_NAME" < dump.sql
 npm ci && npm run build
 ```
 
-Each command can run for up to 15 minutes. Commands can't answer questions, so add flags such as `--force` or `-n`. Composer, git, the MySQL client, PHP and Node.js are installed.
+Each command can run for up to 15 minutes. Commands can't answer questions, so add flags such as `--force` or `-n`. Composer, git, the MySQL client, PHP and Node.js are installed. Sites created before 21 December 2026 need one **Restart** first. More in [Terminal](/web/terminal).
 
 <Tip>
-  **Laravel:** put the app in `/home/container/laravel` and the contents of its `public` folder in `public_html`, then point the two paths in `public_html/index.php` to `../laravel/vendor/autoload.php` and `../laravel/bootstrap/app.php`. Run `composer install` and `php artisan migrate --force` from the Terminal.
+  **Laravel:** put the app in `/home/container/laravel` and the contents of its `public` folder in `public_html`, then point the two paths in `public_html/index.php` to `../laravel/vendor/autoload.php` and `../laravel/bootstrap/app.php`. Run `composer install` and `php artisan migrate --force` from the Terminal. Full guide: [Laravel](/web/laravel).
 </Tip>
 
 ## 5. Connect your domain
