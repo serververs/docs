@@ -1,98 +1,57 @@
 ---
 title: "Email Setup Guide"
-description: "Learn how to configure your domain’s email system with Serververse, including DNS records, mailbox setup, SMTP, and professional workflows."
+description: "Set up email for your domain on Serververse: add the domain in the panel, copy its DNS records, create mailboxes and connect your mail apps."
 ---
 
 ## Overview
 
-This guide explains how to set up email for your domain using Serververse.
+Email for your domain (for example `info@yourdomain.com`) runs on Serververse's mail server, **`mail.serververs.com`**. You manage it in the [Serververse Web panel](https://web.serververs.com) under **Email**.
 
-Once configured, you will be able to:
+Once it is set up you can:
 
-- send and receive emails
-- use apps like Gmail, Outlook, Apple Mail, or Thunderbird
-- benefit from automatic setup in supported clients
+- send and receive mail from your own domain
+- read mail in your browser with webmail, or in Gmail, Outlook, Apple Mail, Thunderbird or your phone
+- let most mail apps configure themselves from just your email address and password
 
-# 1. How Email Works
+## 1. Add your domain
 
-Your email setup includes three parts:
+1. Sign in to [web.serververs.com](https://web.serververs.com).
+2. Open **Email** and choose **Add domain**.
+3. Enter your domain, for example `yourdomain.com`.
 
-### DNS Records
+If none of your websites uses this domain (for example on an Email Hosting plan), the panel first asks you to show it's yours: add the one `TXT` record it shows (name `_svweb-verify.yourdomain.com`), wait a minute and add the domain again. If your domain is in the Cloudflare account you connected to the panel, this step is skipped.
 
-Tell the internet where your email is hosted
+The panel then shows the exact DNS records for your domain, with a status next to each one.
 
-### Mailboxes
+## 2. Add the DNS records
 
-Your actual email accounts Example:
+Open **DNS records** next to your domain and add the records shown wherever your domain's DNS is managed (Cloudflare, GoDaddy, Hostinger, your registrar…). If your domain is on Cloudflare and you have connected Cloudflare in the panel, **Set up all records in Cloudflare** adds them for you.
 
-```text
-info@yourdomain.com
-support@yourdomain.com
-```
+They look like this (always copy the values from the panel, they are specific to your domain):
 
-### Mail Servers
+| Type | Name | Value | What it does |
+| --- | --- | --- | --- |
+| MX | `@` | `mail.serververs.com` (priority `10`) | Delivers your mail to Serververse |
+| TXT | `@` | `v=spf1 mx ra=postmaster -all` | Says which servers may send as your domain (SPF) |
+| TXT | `<selector>._domainkey` | `v=DKIM1; k=rsa; …` | Signs your outgoing mail (DKIM) |
+| TXT | `_dmarc` | `v=DMARC1; p=quarantine; rua=mailto:postmaster@yourdomain.com` | Tells receivers what to do with mail that fails SPF/DKIM (DMARC) |
+| CNAME | `autoconfig` | `autoconfig.serververs.com` | Automatic setup for Thunderbird and most phone apps |
+| CNAME | `autodiscover` | `autodiscover.serververs.com` | Automatic setup for Outlook |
+| SRV | `_submissions._tcp` and others | `mail.serververs.com` | Helps apps find the right ports |
 
-Used by apps to send and receive email
-
-Serververse uses a **central mail server**:
-
-```text
-mail.serververs.com
-```
-
-# 2. Required DNS Records
-
-Add these records in your domain’s DNS panel.
-
-## MX Record
-
-```text
-Type: MX
-Host: @
-Value: mail.serververs.com
-Priority: 10
-```
-
-## SPF Record
-
-```text
-Type: TXT
-Host: @
-Value: v=spf1 a mx ip4:IP_ADDRESS include:yourdomain.com ~all
-```
-
-Replace `YOUR_SERVER_IP` with your server IP.
-
-## DKIM Record
-
-1. Open your Serververse panel
-2. Go to DKIM Manager
-3. Copy your DKIM key
-4. Add:
-
-```text
-Type: TXT
-Host: default._domainkey
-Value: (your DKIM key)
-```
+<Tip>
+  If your domain is on Cloudflare, set the `autoconfig` and `autodiscover` records to **DNS only** (grey cloud).
+</Tip>
 
 <Warning>
-  Remove Double Quotes (") from whole text and then use it in DNS.
+  Keep **only one** SPF record (`v=spf1 …`) on your domain. If you also send mail through another service, merge them into one record instead of adding a second.
 </Warning>
 
-## DMARC Record
+Once a record is in place, its status in the panel changes to **OK**. DNS changes usually show up within minutes, sometimes up to a few hours.
 
-```text
-Type: TXT
-Host: _dmarc
-Value: v=DMARC1; p=none; rua=mailto:postmaster@yourdomain.com
-```
+## 3. Create your mailboxes
 
-# 3. Create Your Mailbox
-
-Inside your panel, create your email accounts.
-
-Examples:
+In **Email**, choose **+ Mailbox** next to your domain. For example:
 
 ```text
 info@yourdomain.com
@@ -100,110 +59,79 @@ sales@yourdomain.com
 support@yourdomain.com
 ```
 
-## 4. SMTP & IMAP Configuration
+Set a password. With **Aliases** you can add extra addresses that deliver to the same mailbox, such as `hello@` into `info@`.
 
-To send and receive emails through applications like Outlook, Apple Mail, or Gmail, use the following configuration:
+## 4. Read your mail
+
+### Webmail
+
+Open **[mail.serververs.com](https://mail.serververs.com)** and sign in with your full email address and mailbox password.
+
+<Card title="Webmail" color="#ffa632" icon="mailbox" href="https://mail.serververs.com">
+  Read, send and organise your mail from any browser.
+</Card>
+
+### Mail apps (automatic)
+
+In Outlook, Apple Mail, Thunderbird or your phone's mail app, add an account with just your **email address** and **password**. With the `autoconfig` and `autodiscover` records in place, the app fills in the servers itself.
+
+### Mail apps (manual settings)
+
+If an app asks for the servers, use:
 
 <Tabs>
-  <Tab title="Incoming Mail (IMAP/POP)">
-    **IMAP Host:** `mail.serververs.com` \
-    **IMAP Port:** `993` (SSL/TLS)\
-    OR\
-    **POP Host:** `mail.serververs.com` \
-    **POP Port:** `995` (SSL/TLS)
+  <Tab title="Incoming (IMAP / POP3)">
+    **IMAP server:** `mail.serververs.com` \
+    **Port:** `993`, SSL/TLS
+
+    or
+
+    **POP3 server:** `mail.serververs.com` \
+    **Port:** `995`, SSL/TLS
   </Tab>
-  <Tab title="Outgoing Mail (SMTP)">
-    **SMTP Host:** `mail.serververs.com` \
-    **SMTP Port:** `465` (SSL/TLS) or `587` (STARTTLS)
+  <Tab title="Outgoing (SMTP)">
+    **SMTP server:** `mail.serververs.com` \
+    **Port:** `465` (SSL/TLS) or `587` (STARTTLS) \
+    **Authentication:** on, with the same email address and password
   </Tab>
 </Tabs>
 
-# 5. Autodiscover Email Config (Recommended)
+**Username:** always your full email address, for example `info@yourdomain.com`.
 
-Most modern email apps can configure everything automatically.\
-You only need:
+<Tip>
+  Sending from an app, script or website on a network that blocks ports 465 and 587? Use port **`2587`** (STARTTLS) on `mail.serververs.com` with the same login.
+</Tip>
 
-```text
-Email address
-Password
-```
+## 5. Test it
 
-## To enable automatic setup
+1. Go to [mail-tester.com](https://www.mail-tester.com) and copy the address it gives you.
+2. Send it an email from your new mailbox.
+3. Check the score: with all the records in place you should get 10/10.
 
-Add these DNS records:
+## Common issues
 
-```text
-autodiscover  CNAME  autodiscover.serververs.com
-autoconfig    CNAME  autoconfig.serververs.com
-```
+### My mail goes to spam
 
-## Supported Apps
+Check in **Email** that SPF, DKIM and DMARC all show **OK**. A missing DKIM record is the most common cause.
 
-- Outlook
-- Apple Mail
-- Thunderbird
-- Most Android mail apps
+### My app can't connect or shows a certificate warning
 
-## What happens automatically
+Use **`mail.serververs.com`** as the server name (not `mail.yourdomain.com`), the ports above, and your full email address as the username.
 
-Your device will automatically receive:
+### I'm not receiving mail
 
-- correct server settings
-- secure ports
-- encryption configuration
+Make sure your domain has **one** MX record, pointing to `mail.serververs.com`. Old MX records from a previous provider send mail elsewhere.
 
-No manual setup required.
+### I forgot a mailbox password
 
-# 6. Webmail Access
+Choose **New password** on the mailbox in the panel under **Email**.
 
-You can access your email from your browser:
+## Good practice
 
-<Card title="SnappyMail" color="#ffa632" icon="mailbox" href="https://de.web.serververs.com/snappymail/">
-  Access, Manage & Customize your Mailbox from SnappyMail.
-</Card>
+- Use separate mailboxes for separate roles (sales, support, billing).
+- Don't send newsletters or bulk mail from your everyday mailbox.
+- Always connect over the secure ports: 993, 995, 465 or 587.
 
-# 7. Testing Your Email
-
-To verify everything is working:
-
-1. Visit: [https://www.mail-tester.com](https://www.mail-tester.com)
-2. Send a test email
-3. Check your score (aim for 10/10)
-
-# 8. Common Issues
-
-### Emails going to spam
-
-Check SPF, DKIM, and DMARC records
-
-### Cannot connect to mailbox
-
-Verify:
-
-- server name
-- ports
-- password
-
-### SSL or connection warnings
-
-Make sure you are using:
-
-```text
-mail.serververs.com
-```
-
-# 9. Best Practices
-
-- Use separate mailboxes for different roles
-- Keep DNS records updated
-- Avoid sending bulk emails from your main mailbox
-- Always use secure ports (993 / 465 / 587)
-
-# Summary
-
-Your email system is now:
-
-- securely configured
-- fully authenticated
-- compatible with all major email clients
-- capable of automatic setup
+<Info>
+  Need help? Open a ticket from the [store](https://store.serververs.com) or ask in our [Discord](https://discord.gg/pXmG5CuveT).
+</Info>

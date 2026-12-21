@@ -1,7 +1,11 @@
 ---
 title: "Email Migration Guide"
-description: "Professional strategies for single and bulk email migrations to Serververse using Imapsync."
+description: "Move existing mailboxes from Gmail, Outlook, Hostinger or any other host to Serververse with Imapsync."
 ---
+
+<Info>
+  Moving from another host? Open a ticket and we can move your mailboxes for you, keeping folders, read status and dates. Customers on our old CyberPanel servers have already been moved, with their passwords unchanged.
+</Info>
 
 Migrating email data is a critical operation during server transitions. To ensure 100% data integrity, preservation of folder structures, and "read/unread" status synchronization, we utilize **Imapsync**. This guide provides instructions for both individual mailbox transfers and automated bulk migrations.
 
@@ -10,8 +14,8 @@ Migrating email data is a critical operation during server transitions. To ensur
 Before initiating any migration, the following environment setup is mandatory:
 
 1. **Target Configuration:** You must fully set up the destination mailbox on Serververse before migrating. This includes:
-   - Creating the email account in your control panel (e.g., `user@example.com`).
-   - Ensuring the domain is active and mail services are initialized.
+   - Adding your domain under **Email** in the [Serververse Web panel](https://web.serververs.com) and creating each mailbox (e.g., `user@example.com`). See the [Email Setup Guide](/email/email-setup).
+   - Keeping your **MX record on the old provider until the copy is done**, then switching it to `mail.serververs.com` and running the sync once more to pick up the last messages.
 2. **IMAP Credentials:** Obtain the IMAP hostnames and login details for both source and destination servers.
 3. **Password Security:** \* **Gmail/Outlook:** You must generate a 16-character **App Password**. Standard passwords will be rejected.
    - **Password Differentiation:** For clarity and security, it is highly recommended to use different passwords for the source and destination mailboxes.
@@ -26,7 +30,7 @@ The Command Line Interface (CMD) method is the professional standard. Unlike web
 
 ### 1. Install Imapsync
 
-On your Serververse Linux VPS (Debian/Ubuntu), install the utility:
+On any Linux machine (for example a Serververse VPS, Debian/Ubuntu), install the utility:
 
 ```bash
 sudo apt update && sudo apt install imapsync -y
@@ -37,7 +41,7 @@ sudo apt update && sudo apt install imapsync -y
 Execute the following command for an individual account transfer:
 
 ```bash
-imapsync --host1 [SOURCE_IMAP] --user1 [SOURCE_EMAIL] --pass1 '[SOURCE_PASS]' --host2 [DEST_IMAP] --user2 [DEST_EMAIL] --pass2 '[DEST_PASS]' --ssl1 --ssl2
+imapsync --host1 [SOURCE_IMAP] --user1 [SOURCE_EMAIL] --password1 '[SOURCE_PASS]' --host2 mail.serververs.com --user2 [DEST_EMAIL] --password2 '[DEST_PASS]' --ssl1 --ssl2
 ```
 
 ### 3. Bulk/Multiple Mailbox Migration
@@ -55,23 +59,24 @@ nano users.txt
 **Example:**
 
 ```bash
-me1@gmail.com|me1@pass|you1@serververs.com|you1@pass
-me2@gmail.com|me2@pass|you2@serververs.com|you2@pass
-me3@gmail.com|me3@pass|you3@serververs.com|you3@pass
-me4@gmail.com|me4@pass|you4@serververs.com|you4@pass
-me5@gmail.com|me5@pass|you5@serververs.com|you5@pass
+me1@gmail.com|me1@pass|you1@yourdomain.com|you1@pass
+me2@gmail.com|me2@pass|you2@yourdomain.com|you2@pass
+me3@gmail.com|me3@pass|you3@yourdomain.com|you3@pass
 ```
 
-and so on.
+One line per mailbox.
 
-**Run the Batch Command:**
+**Run the batch:**
 
 ```bash
-imapsync --host1 [SOURCE_IMAP] --host2 [DEST_IMAP] --ssl1 --ssl2 --usersfile users.txt
+while IFS='|' read -r u1 p1 u2 p2; do
+  imapsync --host1 [SOURCE_IMAP] --user1 "$u1" --password1 "$p1" \
+           --host2 mail.serververs.com --user2 "$u2" --password2 "$p2" --ssl1 --ssl2
+done < users.txt
 ```
 
 <Warning>
-  Note: Host for all users should be same with \*\*source \*\*& **destination**
+  All accounts in one file must use the same source host, and the same destination host (`mail.serververs.com`).
 </Warning>
 
 ## Method 2: Web-Based Interface (Limited)
@@ -83,7 +88,7 @@ The UI method is suitable for non-technical users or small mailboxes. However, i
 </Card>
 
 1. **Source (Host 1):** Enter the old provider's IMAP server and credentials.
-2. **Destination (Host 2):** Enter your Serververse IMAP details (typically `mail.serverers.com`).
+2. **Destination (Host 2):** Enter your Serververse IMAP details (`mail.serververs.com`, port 993, SSL).
 3. **Sync:** Click **Sync**. You must keep the browser tab open until the process reaches "Finished."
 
 ## Provider Configuration Reference
@@ -100,7 +105,8 @@ The UI method is suitable for non-technical users or small mailboxes. However, i
 ### 1. Authentication Failures
 
 - **Username Sync:** Some servers require the full email as a username, while others require only the prefix.
-- **Identity Refresh:** If the login fails on Serververse, re-save the mailbox password in the control panel to force-refresh the authentication database.
+- **Username:** on Serververse, always use the full email address.
+- **Wrong password?** Set a new one with **New password** on the mailbox in the panel under **Email**, and use that.
 
 ### 2. Large Mailboxes & Resumptions
 

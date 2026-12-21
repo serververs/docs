@@ -1,78 +1,79 @@
 ---
-title: "How to Setup Your Web Hosting"
-description: "Step-by-step guide to purchasing, configuring, and using your Serververse web hosting."
+title: "How to Set Up Your Web Hosting"
+description: "Buy a plan, sign in to the Serververse Web panel, create a site, connect your domain and go live."
 ---
 
-## 1. Choose Your Plan
+## 1. Choose your plan
 
-1. Go to [Serververse Web Hosting](https://www.serververs.com/web).
-2. Pick the plan that fits your needs.
-3. Click **Checkout**.
+1. Open the [Serververse store](https://store.serververs.com) and go to **Web hosting**, **WordPress Hosting** or **WooCommerce Hosting**.
+2. Pick **Basic**, **Premium** or **Enterprise** and complete checkout.
 
-## 2. Add Your Domain
+Every plan runs WordPress, WooCommerce, PHP 8.3, Node.js 22 and static sites, with free SSL and daily backups. The plans differ in how many sites, how much storage and RAM, and how many mailboxes you get.
 
-During checkout:
+<Tip>
+  Only need email? Choose an **Email Hosting** plan and follow the [Email Setup Guide](/email/email-setup).
+</Tip>
 
-- **Already own a domain?** Enter it directly.
-- **Need a domain?**
-  - Register one on [Serververse Domains](https://www.serververs.com/domains), or ask in the [Serververse Discord](https://discord.gg/pXmG5CuveT) for help choosing.
+## 2. Sign in to the panel
 
-## 3. Set Your Panel Password
+Your account is created as soon as the order is paid, and you get an email to choose your password.
 
-Set a **Panel Password** during checkout, you’ll use it to log in to the hosting panel.
+1. Go to **[web.serververs.com](https://web.serververs.com)**.
+2. Sign in with the **same email as your store account**.
+3. No password yet, or forgot it? Use **Forgot password** on the sign-in page.
 
-## 4. Complete Purchase
+You can turn on two-factor sign-in under **Account**.
 
-Once payment is done, your hosting account is created instantly.
+## 3. Create your site
 
-## 5. Access the Hosting Panel
+In **Sites**, choose **New site** and pick what you're building:
 
-1. Visit [Serververse Panel](https://www.serververs.com/tools/panels).
-2. Select **Web**.
-3. Choose your location: **India** or **Germany**.
-4. You’ll be redirected to your hosting panel login page.
+| Type | For |
+| --- | --- |
+| **WordPress** | Blogs and business sites. Installed with its database in about a minute. |
+| **WooCommerce shop** | WordPress with WooCommerce ready, for selling online. |
+| **Static site** | Plain HTML, CSS and JavaScript. |
+| **PHP** | Your own PHP app (PHP 8.3). |
+| **Node.js** | Node.js 22 apps, deployed from GitHub. |
 
-## 6. Login to Panel
+Each new site gets a free preview address on `srvx.dev` (like `a1b2c3d4e5.srvx.dev`) straight away, so you can check it before connecting your domain.
 
-- **Username:** Your first name (lowercase) from signup.
-- **Password:** The **Panel Password** you set.
+## 4. Upload your website
 
-From here, you can:
+Pick what suits you:
 
-- Create Databases
-- Manage FTP Accounts
-- Upload Website Files
-- Configure Email
+- **File manager:** open your site and upload files into `public_html`.
+- **SFTP:** the site page shows the host, port and login. Use FileZilla, WinSCP or any SFTP app.
+- **GitHub:** for Node.js, PHP and static sites, paste your repository when creating the site, or connect it later from the site page. Every push deploys automatically.
+- **WordPress / WooCommerce:** finish the setup on the link the panel shows, then manage everything from WordPress.
 
-## 7. Connect Your Domain
+Need a database? Create one under **Databases** (MySQL). WordPress sites get theirs automatically.
+
+## 5. Connect your domain
+
+1. Open your site and add your domain (for example `yourdomain.com` and `www.yourdomain.com`).
+2. The panel shows the DNS record to add for each name:
+   - **CNAME** to `edge.srvx.dev`, or
+   - **A** record to the IP address the panel shows.
+3. Add it where your domain's DNS is managed. If your domain is on **Cloudflare**, connect Cloudflare in **Domains & DNS** and the panel adds the records for you.
 
 <Info>
-  **Recommended:** Use Nameservers for automatic DNS setup.
+  The first time you add a domain, the panel may ask for a one-time `TXT` record (`_svweb-verify…`) to confirm it's yours.
 </Info>
 
-### Option 1 : Nameservers
+Once DNS points to us, the panel shows the domain as **Active** and SSL is issued automatically, usually within a minute.
 
-Point your domain to: `wagen.serververs.com` `beer.serververs.com`
+## 6. Set up email
 
-_(Best for full DNS management via panel.)_
+Create mailboxes like `info@yourdomain.com` under **Email**. See the [Email Setup Guide](/email/email-setup) for the DNS records and app settings.
 
-### Option 2 : A Record
+## 7. Everyday management
 
-If Nameservers can’t be changed:
-
-- Host: `@`
-- Value: Your hosting IP (shown in panel sidebar)
-
-## 8. Upload Your Website
-
-1. In **File Manager**, upload files to the `public_html` folder.
-2. Your website is live instantly.
-
-## 9. Additional Setup
-
-- Set up email under **Email Accounts**.
-- Enable free SSL in **Manage SSL**.
+- **Backups:** daily and automatic. Restore a site from **Backups** in a few clicks.
+- **Logs and cron jobs:** on each site's page.
+- **Team:** invite colleagues and give them their own role.
+- **Billing & plan:** see your usage and limits.
 
 <Info>
-  Need help? [Join our Discord](https://discord.gg/pXmG5CuveT) for real-time assistance.
+  Need help? Open a ticket from the [store](https://store.serververs.com) or join our [Discord](https://discord.gg/pXmG5CuveT).
 </Info>
