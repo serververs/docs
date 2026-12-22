@@ -20,22 +20,36 @@ Choose the type when you create a site (**Sites → + New site**). Every type ge
 
 ## One-click app installer
 
-Under **Apps → Install an app**, pick an app, the site and a folder, and it's installed with its own database, like Softaculous in cPanel:
+Under **Apps → Install an app**, pick an app, the site and a folder. The installer downloads the app's latest release and creates a database for it. Filter by category or search by name.
 
-| App | |
+| Category | Apps |
 | --- | --- |
-| WordPress, WooCommerce | Ready to use: you choose the admin username, email and password. |
-| Joomla, Drupal | Blogs and sites |
-| OpenCart | Online shop |
-| Matomo | Web analytics |
-| Nextcloud | File sync and sharing |
-| Grav, DokuWiki | Flat-file site and wiki, no database |
+| Blogs and sites | WordPress, Joomla, Drupal, Backdrop CMS, Concrete CMS, TYPO3, ProcessWire, Textpattern, Grav, WonderCMS, Bludit, Pico |
+| Shops | WooCommerce, OpenCart, CubeCart |
+| Billing and business | WHMCS (your own license), Invoice Ninja, Akaunting, Dolibarr |
+| Support and CRM | osTicket, Leantime |
+| Forums | phpBB |
+| Wikis | MediaWiki, DokuWiki |
+| Education | Moodle |
+| Photos and files | Piwigo, Lychee, Nextcloud |
+| Analytics and tools | Matomo, YOURLS, FreshRSS, Shaarli, Roundcube |
 
-For apps other than WordPress, the database is created and its details are shown; open the app's setup screen from the link given and enter them.
-
-- Leave the folder empty to install at the site's main address (the site must be empty), or type one like `blog` or `shop` for `example.com/shop`.
-- Apps go on PHP websites, simple websites and WordPress sites (in a folder there). The site must be running.
+- **WordPress and WooCommerce** are ready to use: you choose the admin username, email and password. **YOURLS** gets an admin login too, shown at the end.
+- **Other apps** open their own setup screen; the database details are shown at the end of the install. Copy the password then.
+- **Folder:** leave it empty to install at the site's main address (its `public_html` must be empty), or type one like `blog` for `example.com/blog`.
+- **Apache:** after the install the site runs on Apache, so the app's `.htaccess` rules work (pretty links, protected folders). The site restarts once.
+- **PHP version:** apps that need a newer PHP move the site up (Grav: 8.3 or newer, Lychee: 8.4 or newer). On a site running ionCube code such as WHMCS, the PHP version isn't changed; install those apps on another site.
 - **Installed apps** lists everything installed this way; **Remove** deletes the app's files and database.
+
+### WHMCS
+
+WHMCS is licensed software, so you bring your own download.
+
+1. Download WHMCS from the Members area at whmcs.com.
+2. Under **Apps**, open **WHMCS**, then **Upload…** the zip (or type where it already is, like `/whmcs.zip`).
+3. Pick the site and a folder (for example `billing`) and install.
+4. The site switches to Apache with ionCube on PHP 8.2, a database is created and a cron job runs `crons/cron.php` every 5 minutes.
+5. Open the setup link, enter your license and the database details, then delete the `install` folder.
 
 ## Python apps
 
