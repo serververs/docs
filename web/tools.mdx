@@ -95,7 +95,12 @@ A staging copy doesn't count towards your plan's site limit. Delete it from its 
 - PHP files in upload folders, where only media should be,
 - PHP files changed in the last two days, and files anyone on the server could write.
 
-The scan only reports; it doesn't change or delete anything. Not sure about a file? Restore it from a backup (**Backups → Files…**) or open a ticket.
+The scan doesn't change anything by itself.
+
+- **Quarantine:** backdoor-like files and PHP files in uploads can be moved to quarantine: tick them, or quarantine them all. They're moved out of the site where they can't run, and **In quarantine** lists them with **Put back** and **Delete permanently**. If the site breaks after a quarantine, put the file back.
+- **Scan every night:** runs between 2 and 5 AM IST. The site's owners and admins get an email when a new backdoor-like file or PHP file in uploads appears, not for files already reported.
+
+Not sure about a file? Restore it from a backup (**Backups → Files…**) or open a ticket.
 
 ## Stats
 
@@ -119,3 +124,18 @@ Developers, admins and owners can see and change the variables; viewers can't.
 <Tip>
   A `.env` file in your project still works for frameworks that read one (Laravel, dotenv). Variables set in the panel are better for secrets, because they never end up in your files, backups of your code or your Git repository.
 </Tip>
+
+## Background worker
+
+Some apps need a process that runs all the time next to the website: a Laravel queue worker, a scheduler, a Discord bot. In the site's **Settings** tab, enter it under **Background worker**, for example `php artisan queue:work --sleep=3 --tries=3` or `node worker.js`, and **Save and restart**.
+
+- It runs in the site's folder with the site's environment variables, and shares the site's memory and CPU.
+- If it stops, it starts again on its own. If it keeps stopping straight away, it waits longer each time (up to a minute) so it can't spin.
+- Its output is in the **Logs** tab, marked `[worker]`.
+- Staging copies don't get the worker, so a bot or queue doesn't run twice.
+
+For jobs at set times, use **Cron jobs** instead.
+
+## Roll back a Git deploy
+
+Sites deployed from Git keep a list of deploys on their **Overview** tab. **Roll back to this** on an earlier deploy that went live checks out that commit, builds it again and restarts the site. The next push or **Deploy now** goes back to the latest commit of the branch.

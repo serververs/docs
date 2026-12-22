@@ -1,6 +1,6 @@
 ---
 title: "WordPress manager"
-description: "Update WordPress, plugins and themes, sign in to wp-admin in one click, turn on caching, change your site's address and recover a lost admin password from the panel."
+description: "Safe updates with automatic undo, moving a site from another host, one-click wp-admin to wp-admin in one click, turn on caching, change your site's address and recover a lost admin password from the panel."
 ---
 
 WordPress and WooCommerce sites have a **WordPress** tab in the [Serververse Web panel](https://web.serververs.com). It works once WordPress's own setup screen is finished and the site is running.
@@ -9,14 +9,20 @@ WordPress and WooCommerce sites have a **WordPress** tab in the [Serververse Web
 
 **Open wp-admin** signs you in as the site's first administrator, without a password. The link works once and expires after two minutes. Only account owners and admins can use it.
 
-## Updates
+## Safe updates
 
-- **Update all** updates WordPress, every plugin and every theme in one go.
-- Each plugin and theme has its own **Update** button when a new version is out.
-- **Auto-update** per plugin or theme: click **On / Off** in the list.
-- **WordPress itself** updates security releases automatically. Switch to **all versions** to get major updates automatically too.
+**Safe update** updates WordPress, plugins and themes without risking the site:
 
-Back up first if a site matters (**Backups → Back up now**), or try updates on a [staging copy](/web/tools#staging).
+1. It checks that the homepage and WordPress load.
+2. It takes a snapshot of WordPress's files, plugins, themes and the database. Uploaded media isn't touched.
+3. It updates, then checks the homepage and WordPress again.
+4. If the update broke the site, the snapshot goes back right away and nothing changes. You see what went wrong.
+
+After a good update, **Undo the last update** puts everything back as it was just before it, until the next update replaces the snapshot. Posts, comments or orders made since then are lost, so use it soon after.
+
+Turn on **Safe-update every night** to run it between 2 and 5 AM IST: plugins, themes and WordPress security releases. The site's owners and admins get an email only if an update had to be undone. The table under it lists the last updates and their results.
+
+You can still update one plugin or theme at a time with its own **Update** button, and turn **Auto-update** on or off per plugin or theme. WordPress itself updates security releases automatically; switch to **all versions** to get major updates too.
 
 ## Plugins and themes
 
@@ -46,3 +52,22 @@ Under **Locked out?**, enter a WordPress username or email and choose **Set a ne
 <Info>
   The WordPress tab runs WP-CLI inside your site. You can use it yourself in the [Terminal](/web/terminal): `wp --path=public_html plugin list`.
 </Info>
+
+## Move a WordPress site here
+
+**Move a WordPress site here** (owners and admins) copies a WordPress site from another host into this site: every file and the whole database. The old site keeps running and isn't changed.
+
+1. Enter the old site's address.
+2. Put the move file on the old host. Either give an FTP or SFTP login and the panel uploads it (it looks in `public_html`, `domains/<domain>/public_html` and the other usual folders; the login is used once and not saved), or download the file and upload it with the old host's File Manager into the folder that holds `wp-config.php`.
+3. **Check the old site** shows its WordPress version, address and database size.
+4. **Move the site.** Files and tables are copied in small batches, so the old host's time limits don't stop it. Close the page if you like; the move keeps going.
+
+This site only switches to the copy once everything has arrived. If the move stops halfway, this site and its database stay as they were.
+
+After the move:
+
+- The site works on its preview address straight away. Leave **Change the address** off if the site keeps its domain.
+- Add the domain under **Domains & DNS** and point its DNS here. Until then visitors still reach the old host.
+- `wp-config.php` is set up for Serververse (database and https). If the old host's object cache file doesn't work here, it's renamed and you're told; turn on Redis in **Tools** instead.
+
+The move file only answers requests that carry its secret key, stops working after 24 hours and deletes itself when the move is done.
