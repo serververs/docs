@@ -1,0 +1,21 @@
+---
+title: "DNS records (Cloudflare)"
+description: "Edit the DNS records of your Cloudflare domains from the Serververse Web panel: A, AAAA, CNAME, MX, TXT, CAA, SRV and NS."
+---
+
+If your domain's DNS is on Cloudflare, connect it once under **Domains & DNS → Connect Cloudflare** (a token with *Zone › DNS › Edit* and *Zone › Zone › Read*). After that:
+
+- new sites and mail domains get their records added automatically, and
+- the **DNS records** card lists every record of each domain, where you can add, edit and delete them.
+
+Pick the domain at the top of the card. Changes go to Cloudflare straight away.
+
+## Proxy (orange cloud)
+
+Names that point at Serververse (your sites' domains) should be **DNS only** (grey cloud): our edge issues their SSL certificates itself. Use the orange cloud only if your Cloudflare SSL/TLS mode is **Full**.
+
+Mail records (MX, the `mail` and `autoconfig` names) must always be DNS only.
+
+## Domains not on Cloudflare
+
+Add records at the company where your domain's DNS is (usually where you bought it). The **Domains & DNS** page and each site's **Domains** card show the records to add.

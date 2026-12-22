@@ -9,21 +9,27 @@ Every PHP, WordPress, WooCommerce and Node.js site has a **Terminal** tab in the
 
 The Terminal works as soon as a site starts. Sites created **before 21 December 2026** need **one restart** first: open the site and click **Restart** at the top of its page. If the Terminal says it can't reach the site, restart it once.
 
-## How it works
+The Terminal has two modes:
+
+- **Run commands**: type one command, see its output. Simple and reliable for `composer`, `php artisan`, `npm` and the like.
+- **Live shell**: a real terminal (bash) for interactive programs: `php artisan tinker`, `nano`, `top`, `mysql` without a query, prompts that ask questions. It ends after 30 minutes without typing.
+
+## How Run commands works
 
 - Type a command and press **Enter**. Output appears when it finishes (and while it runs).
 - Commands start in `/home/container` (your site's root). `cd` is remembered between commands.
 - **↑ / ↓** go through your previous commands; `clear` empties the window.
 - Each command can run for **up to 15 minutes**.
-- Commands can't ask you questions: add flags like `--force`, `-n` or `--no-interaction`.
+- Commands can't ask you questions here: add flags like `--force`, `-n` or `--no-interaction`, or use the **Live shell**.
 - Everything you run is recorded in your account's **Activity log**.
 
 ## What's installed
 
 | Site type | Tools |
 | --- | --- |
-| PHP, WordPress, WooCommerce | PHP 8.3 (CLI), Composer 2, git, unzip, `mysql` / `mysqldump` (MariaDB client), curl |
-| Node.js | Node.js 22, npm, git, curl |
+| PHP, WordPress, WooCommerce, Laravel, Joomla, Drupal | PHP (the site's version), Composer 2, WP-CLI (`wp`), git, unzip, `mysql` / `mysqldump`, `redis-cli`, curl, nano, vim, top |
+| Node.js | Node.js 22, npm, git, curl, nano, top |
+| Python | Python 3.12, pip, git, `mysql`, curl, nano, top |
 
 Your site's database details are available as `$DB_HOST`, `$DB_NAME`, `$DB_USER` and `$DB_PASSWORD`.
 
@@ -75,9 +81,12 @@ Your site's database details are available as `$DB_HOST`, `$DB_NAME`, `$DB_USER`
 
 ## Things it doesn't do
 
-- **Interactive programs** (`nano`, `top`, `mysql` without a query, prompts) don't work. Edit files in the **File manager** instead.
 - **Root / sudo** and installing system packages aren't available. Need a tool that's missing? Open a ticket and tell us what for.
 - For **scheduled** commands, use **Cron jobs**.
+
+## SFTP with an SSH key
+
+Instead of your panel password, you can sign in to SFTP with an SSH key: add your public key (the contents of a `.pub` file) under **Account → SSH keys**. It works for every site you have access to.
 
 <Info>
   Something not working? Open a ticket from the [store](https://store.serververs.com) with the command and its output.

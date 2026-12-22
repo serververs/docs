@@ -1,0 +1,48 @@
+---
+title: "WordPress manager"
+description: "Update WordPress, plugins and themes, sign in to wp-admin in one click, turn on caching, change your site's address and recover a lost admin password from the panel."
+---
+
+WordPress and WooCommerce sites have a **WordPress** tab in the [Serververse Web panel](https://web.serververs.com). It works once WordPress's own setup screen is finished and the site is running.
+
+## One-click wp-admin
+
+**Open wp-admin** signs you in as the site's first administrator, without a password. The link works once and expires after two minutes. Only account owners and admins can use it.
+
+## Updates
+
+- **Update all** updates WordPress, every plugin and every theme in one go.
+- Each plugin and theme has its own **Update** button when a new version is out.
+- **Auto-update** per plugin or theme: click **On / Off** in the list.
+- **WordPress itself** updates security releases automatically. Switch to **all versions** to get major updates automatically too.
+
+Back up first if a site matters (**Backups → Back up now**), or try updates on a [staging copy](/web/tools#staging).
+
+## Plugins and themes
+
+Activate, deactivate and delete plugins, switch themes, and install anything from wordpress.org by its slug: the last part of its address, for example `contact-form-7` from `wordpress.org/plugins/contact-form-7`.
+
+## Cache
+
+Turn on the page cache and the Redis object cache from the [Tools tab](/web/tools#cache). The WordPress tab shows whether they're on.
+
+## Change the address everywhere
+
+Moving to a new domain, or from `http://` to `https://`? **Search and replace** changes the old address to the new one in posts, pages, settings and widgets, including serialized data. Click **Check** first to see how many places would change, then **Replace**.
+
+## Other switches
+
+| Switch | What it does |
+| --- | --- |
+| Maintenance mode | Visitors see "Briefly unavailable for scheduled maintenance" while you work. |
+| Debug log | Writes PHP errors to `wp-content/debug.log` (not shown to visitors). Turn it off when done. |
+| Hide from search engines | Asks search engines not to index the site (Settings → Reading in WordPress). |
+| Check core and plugin files | Compares files with the official copies from wordpress.org. |
+
+## Locked out?
+
+Under **Locked out?**, enter a WordPress username or email and choose **Set a new password**. A new password is shown once.
+
+<Info>
+  The WordPress tab runs WP-CLI inside your site. You can use it yourself in the [Terminal](/web/terminal): `wp --path=public_html plugin list`.
+</Info>

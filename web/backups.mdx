@@ -1,0 +1,27 @@
+---
+title: "Backups and restore"
+description: "Daily automatic backups, backups on demand, and restoring a whole site, single files or folders, or only the database."
+---
+
+Every site on Serververse Web is backed up **every day** automatically, files and databases together. You can also make one any time: open the site and choose **Back up now** (up to 5 manual backups per site).
+
+Find backups on the site's **Overview** page, or for all sites under **Backups**.
+
+## Restore
+
+| Button | What it does |
+| --- | --- |
+| **Restore all** | Puts the whole site back as it was: all files and all its databases. Current files are replaced. |
+| **Files…** | Browse the backup and tick the files or folders to put back. Only those are replaced; everything else stays as it is now. |
+| **Database only** | Loads the databases from the backup. Files are not touched. |
+| **Download** | A `.tar.gz` of the backup. The database dump is inside as `.svweb-databases.sql`. |
+
+Typical uses:
+
+- **A plugin update broke the site:** **Files… → public_html/wp-content/plugins/that-plugin**.
+- **Someone deleted posts or orders:** **Database only**.
+- **You overwrote a file:** **Files…** and tick that one file.
+
+<Info>
+  Restoring replaces what's there now. If you might need the current version, choose **Back up now** first.
+</Info>

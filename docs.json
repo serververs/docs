@@ -1,7 +1,7 @@
 {
   "$schema": "https://mintlify.com/docs.json",
   "theme": "mint",
-  "name": "Serververse™ Docs",
+  "name": "Serververse\u2122 Docs",
   "colors": {
     "primary": "#ffa632",
     "light": "#ffa632",
@@ -45,9 +45,14 @@
             "pages": [
               "web/index",
               "web/start",
+              "web/apps",
+              "web/wordpress",
+              "web/tools",
               "web/laravel",
               "web/databases",
               "web/terminal",
+              "web/backups",
+              "web/dns",
               "email/index"
             ]
           },

@@ -1,0 +1,62 @@
+---
+title: "Site types and one-click apps"
+description: "What you can host on Serververse Web: WordPress, WooCommerce, PHP 8.2–8.4, Laravel, Joomla, Drupal, Node.js, Python and Docker images."
+---
+
+Choose the type when you create a site (**Sites → + New site**). Every type gets free SSL, a free preview address, daily backups, SFTP and the file manager.
+
+| Type | What you get |
+| --- | --- |
+| **WordPress** | WordPress and its database, installed. You finish WordPress's setup screen. |
+| **WooCommerce** | WordPress with WooCommerce installed and switched on. |
+| **Simple website** | HTML, CSS and images: upload them, or deploy a static site from GitHub. |
+| **PHP website** | Your own PHP code, uploaded or from GitHub. PHP 8.2, 8.3 or 8.4. |
+| **Laravel** | A fresh Laravel app in `laravel/`, its database connected in `.env`, `public_html` pointing at `laravel/public`. See [Laravel](/web/laravel). |
+| **Joomla** | The latest Joomla, ready for its setup screen. Use the database details from **Databases**. |
+| **Drupal** | The latest Drupal, ready for its setup screen. Use the database details from **Databases**. |
+| **Node.js app** | Your app from GitHub (Express, Next.js, Nest…), Node.js 22. Deploys on every push. |
+| **Python app** | Your app from GitHub (Flask, Django, FastAPI…), Python 3.12. See below. |
+| **Docker image** | Any public container image. See below. |
+
+## One-click app installer
+
+Under **Apps → Install an app**, pick an app, the site and a folder, and it's installed with its own database, like Softaculous in cPanel:
+
+| App | |
+| --- | --- |
+| WordPress, WooCommerce | Ready to use: you choose the admin username, email and password. |
+| Joomla, Drupal | Blogs and sites |
+| OpenCart | Online shop |
+| Matomo | Web analytics |
+| Nextcloud | File sync and sharing |
+| Grav, DokuWiki | Flat-file site and wiki, no database |
+
+For apps other than WordPress, the database is created and its details are shown; open the app's setup screen from the link given and enter them.
+
+- Leave the folder empty to install at the site's main address (the site must be empty), or type one like `blog` or `shop` for `example.com/shop`.
+- Apps go on PHP websites, simple websites and WordPress sites (in a folder there). The site must be running.
+- **Installed apps** lists everything installed this way; **Remove** deletes the app's files and database.
+
+## Python apps
+
+- Your app must listen on the port in the `PORT` environment variable, on `0.0.0.0`.
+- Packages in `requirements.txt` are installed on every deploy, into the site's own folder.
+- Without a start command, `app.py` is run with `python`. For production, set one, for example:
+  - Flask: `gunicorn app:app --bind 0.0.0.0:$PORT`
+  - Django: `gunicorn mysite.wsgi --bind 0.0.0.0:$PORT`
+  - FastAPI: `uvicorn main:app --host 0.0.0.0 --port $PORT`
+
+  Add `gunicorn` or `uvicorn` to `requirements.txt`.
+- Database details are in `DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASSWORD` once you create a database for the site.
+
+## Docker images
+
+Run any public image from Docker Hub, GitHub Container Registry or another registry, for example `ghcr.io/you/app:latest`.
+
+- The image must **listen on the port in `PORT`**: we can't map another port.
+- It runs **without root** and without extra system permissions. Images made for Heroku, Google Cloud Run or Fly.io usually work as they are; images that need root or port 80 don't.
+- The image's own start command is used. Settings go in environment variables (open a ticket to add them for now).
+
+<Info>
+  Not sure which type fits? Pick **PHP website** or **Node.js app**; you can upload anything over SFTP and run commands in the [Terminal](/web/terminal).
+</Info>

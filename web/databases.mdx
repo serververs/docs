@@ -26,8 +26,14 @@ WordPress and WooCommerce sites get their database automatically.
 Your site also receives its first database as environment variables: `DB_HOST`, `DB_NAME`, `DB_USER`, `DB_PASSWORD`.
 
 <Info>
-  Databases are only reachable from your sites, not from the internet. To work on the data, use **Export / Import** below or the `mysql` client in the [Terminal](/web/terminal).
+  Databases are only reachable from your sites, not from the internet. To work on the data, use **Manage** (below), **Export / Import**, or the `mysql` client in the [Terminal](/web/terminal).
 </Info>
+
+## Manage tables and run SQL (Adminer)
+
+Click **Manage ↗** next to a database. It opens **Adminer**, a lighter phpMyAdmin, already signed in to that one database: browse and edit rows, change tables, run SQL, and import or export.
+
+The sign-in is made just for you, works only for that database and expires after a few hours. Open it from the panel again any time.
 
 ## Export (backup or download)
 
@@ -44,16 +50,16 @@ Your sites are also backed up automatically every day under **Backups**.
 ## Import a dump
 
 1. Click **Import** next to the database.
-2. Choose a `.sql` or `.sql.gz` file (up to **100 MB**; compress bigger dumps with gzip).
+2. Choose a `.sql` or `.sql.gz` file. Any size works: big files go up in pieces and load in the background while the page shows progress.
 3. Tables in the file **replace** tables with the same name; other tables are left alone.
 
 <Tip>
   Lines from the old server that would fail here are skipped automatically: `USE old_name;`, `CREATE DATABASE …` and `DEFINER=…`. You don't need to edit the dump.
 </Tip>
 
-### Bigger than 100 MB
+### From the Terminal
 
-Upload the dump to your site with SFTP or the File manager (outside `public_html`), then run in the Terminal:
+You can also upload the dump with SFTP or the File manager (outside `public_html`) and load it in the Terminal:
 
 ```bash
 mysql -h "$DB_HOST" -u "$DB_USER" -p"$DB_PASSWORD" "$DB_NAME" < dump.sql
@@ -105,4 +111,4 @@ Compress the file to `.sql.gz`, or use the [Terminal method](#bigger-than-100-mb
 
 ### The import seems to hang
 
-Large imports can keep running after the page gives up waiting. Refresh **Databases** after a few minutes: the size updates when it's done.
+Big imports take a while: the button shows progress until it's done. If you closed the page, the import carries on; refresh **Databases** after a few minutes and the size updates when it's finished.
