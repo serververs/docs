@@ -1,0 +1,26 @@
+---
+title: "Site firewall"
+description: "Protect a site at the edge: OWASP attack rules, a request limit per visitor, country rules, attack tools, sensitive files, WordPress hardening and blocked IP addresses."
+---
+
+Open your site and choose **Firewall**. The firewall runs on our edge, in front of your site and for all its domains, before a request reaches your code. It's off until you turn something on.
+
+**Use recommended** switches on attack protection (standard), attack tools, sensitive files and a limit of 600 requests a minute per visitor. Then **Save firewall**.
+
+## What each part does
+
+| Setting | What it stops |
+| --- | --- |
+| **Attack protection** | SQL injection, cross-site scripting, file inclusion, shell commands and scanners (the OWASP Core Rule Set). **Strict** catches more but can block unusual forms: test your site after turning it on. |
+| **Request limit** | One visitor making more requests a minute than you allow. They wait a minute. A normal page view is 10 to 60 requests; 600 stops floods without bothering people. |
+| **Countries** | Visitors from countries you pick (**Block these**), or everyone except them (**Only allow these**). Based on the visitor's IP address (DB-IP country data, updated monthly). |
+| **Block attack tools** | Scanners such as sqlmap, Nikto, WPScan and Nuclei, and requests with no user agent. Search engines and SEO crawlers aren't affected. |
+| **Protect sensitive files** | `.env`, `.git`, database dumps and backups (`.sql`, `.bak`, `.old`), composer files and `phpinfo.php`. |
+| **WordPress hardening** | `xmlrpc.php`, the install screens, user listing (`?author=` and the users API) and PHP files in uploads. |
+| **Trusted IP addresses** | Nothing: these addresses skip every rule (your office, a monitoring service, a payment gateway's callbacks). |
+
+To block single addresses or ranges everywhere on the site, use **Tools → Blocked IP addresses**.
+
+## Blocked requests
+
+Blocked visitors see a short page with a reference. The **Firewall** tab shows how many requests were blocked in the last 24 hours, why, and the recent ones with their address, page and reason. If a real visitor was blocked, add their address under **Trusted IP addresses**, or turn the matching setting down.

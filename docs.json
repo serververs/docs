@@ -48,6 +48,7 @@
               "web/apps",
               "web/wordpress",
               "web/tools",
+              "web/firewall",
               "web/laravel",
               "web/databases",
               "web/terminal",
