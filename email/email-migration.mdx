@@ -30,10 +30,11 @@ The Command Line Interface (CMD) method is the professional standard. Unlike web
 
 ### 1. Install Imapsync
 
-On any Linux machine (for example a Serververse VPS, Debian/Ubuntu), install the utility:
+Ubuntu has no Imapsync package, so use its official Docker image. On any Debian or Ubuntu machine (for example a Serververse VPS), install Docker and check that Imapsync starts:
 
 ```bash
-sudo apt update && sudo apt install imapsync -y
+sudo apt update && sudo apt install docker.io -y
+sudo docker run --rm gilleslamiral/imapsync imapsync --version
 ```
 
 ### 2. Single Mailbox Migration
@@ -41,7 +42,7 @@ sudo apt update && sudo apt install imapsync -y
 Execute the following command for an individual account transfer:
 
 ```bash
-imapsync --host1 [SOURCE_IMAP] --user1 [SOURCE_EMAIL] --password1 '[SOURCE_PASS]' --host2 mail.serververs.com --user2 [DEST_EMAIL] --password2 '[DEST_PASS]' --ssl1 --ssl2
+sudo docker run --rm gilleslamiral/imapsync imapsync --host1 [SOURCE_IMAP] --user1 [SOURCE_EMAIL] --password1 '[SOURCE_PASS]' --host2 mail.serververs.com --user2 [DEST_EMAIL] --password2 '[DEST_PASS]' --ssl1 --ssl2
 ```
 
 ### 3. Bulk/Multiple Mailbox Migration
@@ -70,7 +71,7 @@ One line per mailbox.
 
 ```bash
 while IFS='|' read -r u1 p1 u2 p2; do
-  imapsync --host1 [SOURCE_IMAP] --user1 "$u1" --password1 "$p1" \
+  sudo docker run --rm gilleslamiral/imapsync imapsync --host1 [SOURCE_IMAP] --user1 "$u1" --password1 "$p1" \
            --host2 mail.serververs.com --user2 "$u2" --password2 "$p2" --ssl1 --ssl2
 done < users.txt
 ```
