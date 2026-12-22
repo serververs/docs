@@ -1,6 +1,6 @@
 ---
-title: "Forwarding, auto-reply and app passwords"
-description: "Forwarders, mailing lists, catch-all, out-of-office replies, forwarding a mailbox and app passwords for phones and mail apps."
+title: "Spam, forwarding, auto-reply and app passwords"
+description: "Spam settings, allowed and blocked senders, forwarders, mailing lists, catch-all, out-of-office replies, forwarding and app passwords."
 ---
 
 All of this is on the **Email** page of the [Serververse Web panel](https://web.serververs.com).
@@ -23,9 +23,24 @@ Edit or delete them from the same window.
 
 Under **Forwarding → Catch-all**, choose a mailbox. Mail sent to any address on the domain that doesn't exist (typos, old addresses) lands there instead of bouncing. It also catches more spam, so leave it off unless you need it.
 
+## Spam
+
+The mail server checks every incoming email and marks spam. Next to the mailbox, choose **Settings…** and pick what happens to it:
+
+| Choice | What happens |
+| --- | --- |
+| **Move to Junk** (default) | Spam goes to the Junk Mail folder. Check it now and then. |
+| **Delete** | Spam is deleted on arrival. A wrongly flagged email is lost. |
+| **Keep in the inbox** | Nothing is filtered out. Spam is still marked, for your mail app's own rules. |
+
+**Always allow** and **Always block** take one sender per line: a full address (`boss@partner.com`), or a domain (`partner.com`) for everyone there.
+
+- Allowed senders are never treated as spam.
+- Blocked senders' mail is deleted on arrival, with no auto-reply or forward.
+
 ## Auto-reply (out of office)
 
-1. Next to the mailbox, choose **Auto-reply…**.
+1. Next to the mailbox, choose **Settings…**.
 2. Tick **Auto-reply**, write a subject and the message, and optionally a date to stop on.
 3. **Save**.
 
@@ -33,10 +48,10 @@ Each sender gets at most one auto-reply a day. Mailing lists and automatic messa
 
 ## Forward a mailbox's mail
 
-In the same **Auto-reply…** window, under **Forward a copy to**, add up to 10 addresses. Leave **Keep a copy in this mailbox** ticked to keep the mail here too, or untick it to only forward.
+In the same **Settings…** window, under **Forward a copy to**, add up to 10 addresses. Leave **Keep a copy in this mailbox** ticked to keep the mail here too, or untick it to only forward.
 
 <Warning>
-  Auto-reply and forwarding replace any filter you created yourself in webmail's **Filters** page for that mailbox.
+  Spam settings, auto-reply and forwarding run as one mail filter. It replaces any filter you created yourself in webmail's **Filters** page for that mailbox.
 </Warning>
 
 ## App passwords

@@ -37,6 +37,28 @@ Prefer something lighter? **Adminer ↗** opens Adminer the same way.
 
 The sign-in is made just for you, works only for that database and expires after a few hours. Open it from the panel again any time.
 
+## Extra users
+
+Click **Users & access** next to a database.
+
+- **+ Read-only user** can read data but not change it: good for reports, BI tools and backup scripts.
+- **+ Full-access user** can do everything the main user can.
+
+The password is shown once. **New password** makes another; **Delete** removes the user. A database can have up to 10 extra users.
+
+## Remote access (DBeaver, TablePlus, Workbench)
+
+Databases are only reachable from your sites until you allow an address. In **Users & access**, under **Remote access**:
+
+1. Add your IP address (**Use this computer's address** fills it in) or a range like `203.0.113.0/24`, with an optional note.
+2. Connect with the **Host** and **Port** shown there, the database name, and the main user or any extra user.
+
+Only the addresses you list can connect; everyone else is turned away before reaching the database. Ranges can be from /16 to /32, up to 20 per database. Remove an address to close access again.
+
+<Info>
+  Your home or office IP address can change. If you suddenly can't connect, check your current address and add it again.
+</Info>
+
 ## Export (backup or download)
 
 Click **Export** next to a database. You get a compressed dump, `name-YYYY-MM-DD.sql.gz`, with all tables, data, views, triggers and routines.
