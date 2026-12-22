@@ -12,7 +12,7 @@ Choose the **web server** for PHP sites:
 - **FrankenPHP** (default): the fastest option.
 - **Apache**: reads your `.htaccess` files (rewrites, redirects, password protection) like cPanel hosting, and is needed for **ionCube**-encoded scripts. Switching takes a restart of a few seconds.
 
-Pick **PHP 8.2, 8.3 or 8.4** for PHP, WordPress, WooCommerce, Laravel, Joomla and Drupal sites. 8.3 is the default. Changing the version restarts the site on the new version (a few seconds).
+Pick **PHP 8.2, 8.3, 8.4 or 8.5** for PHP, WordPress, WooCommerce, Laravel, Joomla and Drupal sites. 8.3 is the default. Changing the version restarts the site on the new version (a few seconds).
 
 You can also change the common `php.ini` settings without editing files:
 
@@ -32,7 +32,7 @@ Like cPanel's *Select PHP Version*, tick the extras your app needs, then **Save 
 
 | Extension | For |
 | --- | --- |
-| `ioncube_loader` | ionCube-encoded scripts (WHMCS, many paid scripts and themes). Switches the site to Apache. |
+| `ioncube_loader` | ionCube-encoded scripts (WHMCS, many paid scripts and themes). Switches the site to Apache. PHP 8.2 to 8.4: ionCube has no loader for 8.5 yet. |
 | `sourceguardian` | SourceGuardian-encoded scripts |
 | `apcu` | In-memory cache for PHP |
 | `memcached`, `mongodb`, `igbinary` | Memcached, MongoDB, faster serializing |
@@ -103,3 +103,19 @@ The **Stats** tab shows, for the last 24 hours, 7 days or 30 days:
 
 - **Visitors:** requests, unique visitor addresses, data sent and 4xx/5xx errors, from our edge's logs (bots included),
 - **Resources:** CPU, memory and disk, sampled every 5 minutes, with your plan's limits.
+
+## Environment variables
+
+Open the site's **Settings** tab to add keys, tokens and settings your code reads from its environment: `process.env.STRIPE_KEY` in Node.js, `os.environ["STRIPE_KEY"]` in Python, `getenv('STRIPE_KEY')` or `$_ENV` in PHP.
+
+- **Add variable** adds a row; **Paste a .env file** adds every `KEY=value` line at once (comments and blank lines are skipped).
+- Values are stored encrypted and never written into your site's files. They're hidden on screen until you press **Show**.
+- **Save and restart** applies them: the site restarts in a few seconds.
+- Staging copies get the same variables as the site they were copied from.
+- The panel sets `PORT`, `HOST`, `SITE_DOMAIN` and, when the site has a database, `DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASSWORD`. Those names can't be changed here.
+
+Developers, admins and owners can see and change the variables; viewers can't.
+
+<Tip>
+  A `.env` file in your project still works for frameworks that read one (Laravel, dotenv). Variables set in the panel are better for secrets, because they never end up in your files, backups of your code or your Git repository.
+</Tip>

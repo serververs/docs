@@ -1,6 +1,6 @@
 ---
 title: "Site types and one-click apps"
-description: "What you can host on Serververse Web: WordPress, WooCommerce, PHP 8.2–8.4, Laravel, Joomla, Drupal, Node.js, Python and Docker images."
+description: "What you can host on Serververse Web: WordPress, WooCommerce, PHP 8.2–8.5, Laravel, Joomla, Drupal, Node.js, Python and Docker images."
 ---
 
 Choose the type when you create a site (**Sites → + New site**). Every type gets free SSL, a free preview address, daily backups, SFTP and the file manager.
@@ -10,7 +10,7 @@ Choose the type when you create a site (**Sites → + New site**). Every type ge
 | **WordPress** | WordPress and its database, installed. You finish WordPress's setup screen. |
 | **WooCommerce** | WordPress with WooCommerce installed and switched on. |
 | **Simple website** | HTML, CSS and images: upload them, or deploy a static site from GitHub. |
-| **PHP website** | Your own PHP code, uploaded or from GitHub. PHP 8.2, 8.3 or 8.4. |
+| **PHP website** | Your own PHP code, uploaded or from GitHub. PHP 8.2, 8.3, 8.4 or 8.5. |
 | **Laravel** | A fresh Laravel app in `laravel/`, its database connected in `.env`, `public_html` pointing at `laravel/public`. See [Laravel](/web/laravel). |
 | **Joomla** | The latest Joomla, ready for its setup screen. Use the database details from **Databases**. |
 | **Drupal** | The latest Drupal, ready for its setup screen. Use the database details from **Databases**. |
@@ -38,7 +38,7 @@ Under **Apps → Install an app**, pick an app, the site and a folder. The insta
 - **Other apps** open their own setup screen; the database details are shown at the end of the install. Copy the password then.
 - **Folder:** leave it empty to install at the site's main address (its `public_html` must be empty), or type one like `blog` for `example.com/blog`.
 - **Apache:** after the install the site runs on Apache, so the app's `.htaccess` rules work (pretty links, protected folders). The site restarts once.
-- **PHP version:** apps that need a newer PHP move the site up (Grav: 8.3 or newer, Lychee: 8.4 or newer). On a site running ionCube code such as WHMCS, the PHP version isn't changed; install those apps on another site.
+- **PHP version:** apps that need a newer PHP move the site up (Grav: 8.3 or newer, Lychee: 8.4 or newer, Drupal 12: 8.5). On a site running ionCube code such as WHMCS, the PHP version isn't changed; install those apps on another site.
 - **Installed apps** lists everything installed this way; **Remove** deletes the app's files and database.
 
 ### WHMCS
@@ -48,7 +48,7 @@ WHMCS is licensed software, so you bring your own download.
 1. Download WHMCS from the Members area at whmcs.com.
 2. Under **Apps**, open **WHMCS**, then **Upload…** the zip (or type where it already is, like `/whmcs.zip`).
 3. Pick the site and a folder (for example `billing`) and install.
-4. The site switches to Apache with ionCube on PHP 8.2, a database is created and a cron job runs `crons/cron.php` every 5 minutes.
+4. The site switches to Apache with ionCube on PHP 8.3 (supported from WHMCS 8.13, so use 8.13 or newer), a database is created and a cron job runs `crons/cron.php` every 5 minutes.
 5. Open the setup link, enter your license and the database details, then delete the `install` folder.
 
 ## Python apps
