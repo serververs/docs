@@ -8,7 +8,7 @@ description: "Buy a plan, sign in to the Serververse Web panel, create a site, c
 1. Open the [Serververse store](https://store.serververs.com) and go to **Web hosting**, **WordPress Hosting** or **WooCommerce Hosting**.
 2. Pick **Basic**, **Premium** or **Enterprise** and complete checkout.
 
-Every plan runs WordPress, WooCommerce, PHP 8.3, Node.js 22 and static sites, with free SSL and daily backups. The plans differ in how many sites, how much storage and RAM, and how many mailboxes you get.
+Every plan runs WordPress, WooCommerce, PHP 8.2–8.5, Laravel, Python, Node.js 22, Docker and static sites, with free SSL and daily backups. The plans differ in how many sites, how much storage and RAM, and how many mailboxes you get.
 
 <Tip>
   Only need email? Choose an **Email Hosting** plan and follow the [Email Setup Guide](/email/email-setup).
@@ -33,8 +33,10 @@ In **Sites**, choose **New site** and pick what you're building:
 | **WordPress** | Blogs and business sites. Installed with its database in about a minute. |
 | **WooCommerce shop** | WordPress with WooCommerce ready, for selling online. |
 | **Static site** | Plain HTML, CSS and JavaScript. |
-| **PHP** | Your own PHP app (PHP 8.3). |
+| **PHP** | Your own PHP app (PHP 8.2 to 8.5). |
 | **Node.js** | Node.js 22 apps, deployed from GitHub. |
+
+There are more, such as Laravel, Python and Docker images: see [Site types and apps](/web/apps).
 
 Each new site gets a free preview address on `srvx.dev` (like `a1b2c3d4e5.srvx.dev`) straight away, so you can check it before connecting your domain.
 
@@ -80,6 +82,18 @@ Each command can run for up to 15 minutes. Commands can't answer questions, so a
 
 Once DNS points to us, the panel shows the domain as **Active** and SSL is issued automatically, usually within a minute.
 
+You can also do this from **Domains & DNS**, where every domain shows its next step:
+
+| Button | When you see it |
+| --- | --- |
+| **Configure** | The domain is new. It shows the records to add; press **I've added them · check now** when you're done. |
+| **Set up DNS** | The domain is in your connected Cloudflare account. The panel adds the records for you. |
+| **Check now** | You've added the records and want to check again straight away. |
+| **Fix DNS** | The records are missing or wrong. |
+| **Visit ↗** | The domain is live. |
+
+Everything else is in the **⋮** menu at the end of the row: manage the site, DNS records, file manager, firewall, site settings and **Remove domain**.
+
 ## 6. Set up email
 
 Create mailboxes like `info@yourdomain.com` under **Email**. See the [Email Setup Guide](/email/email-setup) for the DNS records and app settings.
@@ -88,7 +102,8 @@ Create mailboxes like `info@yourdomain.com` under **Email**. See the [Email Setu
 
 - **Backups:** daily and automatic. Restore a site from **Backups** in a few clicks.
 - **Logs and cron jobs:** on each site's page.
-- **Team:** invite colleagues and give them their own role.
+- **Shortcuts:** in **Sites**, the **⋮** menu on each site opens its file manager, WordPress, logs, firewall and settings.
+- **Confirmations:** after each change, a short message at the bottom of the page says whether it worked, and why if it didn't.
 - **Billing & plan:** see your usage and limits.
 
 <Info>

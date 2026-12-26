@@ -1,13 +1,13 @@
 ---
 title: "WordPress manager"
-description: "Safe updates with automatic undo, moving a site from another host, one-click wp-admin to wp-admin in one click, turn on caching, change your site's address and recover a lost admin password from the panel."
+description: "Safe updates with automatic undo, moving a site from another host, one-click wp-admin, caching, change your site's address and recover a lost admin password from the panel."
 ---
 
 WordPress and WooCommerce sites have a **WordPress** tab in the [Serververse Web panel](https://web.serververs.com). It works once WordPress's own setup screen is finished and the site is running.
 
 ## One-click wp-admin
 
-**Open wp-admin** signs you in as the site's first administrator, without a password. The link works once and expires after two minutes. Only account owners and admins can use it.
+**Open wp-admin** signs you in as the site's first administrator, without a password. The link works once and expires after two minutes.
 
 ## Safe updates
 
@@ -20,7 +20,7 @@ WordPress and WooCommerce sites have a **WordPress** tab in the [Serververse Web
 
 After a good update, **Undo the last update** puts everything back as it was just before it, until the next update replaces the snapshot. Posts, comments or orders made since then are lost, so use it soon after.
 
-Turn on **Safe-update every night** to run it between 2 and 5 AM IST: plugins, themes and WordPress security releases. The site's owners and admins get an email only if an update had to be undone. The table under it lists the last updates and their results.
+Turn on **Safe-update every night** to run it between 2 and 5 AM IST: plugins, themes and WordPress security releases. You get an email only if an update had to be undone. The table under it lists the last updates and their results.
 
 You can still update one plugin or theme at a time with its own **Update** button, and turn **Auto-update** on or off per plugin or theme. WordPress itself updates security releases automatically; switch to **all versions** to get major updates too.
 
@@ -55,7 +55,7 @@ Under **Locked out?**, enter a WordPress username or email and choose **Set a ne
 
 ## Move a WordPress site here
 
-**Move a WordPress site here** (owners and admins) copies a WordPress site from another host into this site: every file and the whole database. The old site keeps running and isn't changed.
+**Move a WordPress site here** copies a WordPress site from another host into this site: every file and the whole database. The old site keeps running and isn't changed.
 
 1. Enter the old site's address.
 2. Put the move file on the old host. Either give an FTP or SFTP login and the panel uploads it (it looks in `public_html`, `domains/<domain>/public_html` and the other usual folders; the login is used once and not saved), or download the file and upload it with the old host's File Manager into the folder that holds `wp-config.php`.

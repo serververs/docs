@@ -17,7 +17,7 @@ Before initiating any migration, the following environment setup is mandatory:
    - Adding your domain under **Email** in the [Serververse Web panel](https://web.serververs.com) and creating each mailbox (e.g., `user@example.com`). See the [Email Setup Guide](/email/email-setup).
    - Keeping your **MX record on the old provider until the copy is done**, then switching it to `mail.serververs.com` and running the sync once more to pick up the last messages.
 2. **IMAP Credentials:** Obtain the IMAP hostnames and login details for both source and destination servers.
-3. **Password Security:** \* **Gmail/Outlook:** You must generate a 16-character **App Password**. Standard passwords will be rejected.
+3. **Password Security:** \* **Gmail:** You must generate a 16-character **App Password**. Standard passwords will be rejected.
    - **Password Differentiation:** For clarity and security, it is highly recommended to use different passwords for the source and destination mailboxes.
 
 <Warning>
@@ -97,7 +97,7 @@ The UI method is suitable for non-technical users or small mailboxes. However, i
 | Provider | IMAP Host (Host1) | Requirements |
 | --- | --- | --- |
 | **Gmail / Workspace** | `imap.gmail.com` | Use App Password \+ Enable IMAP in Settings |
-| **Outlook / Office 365** | `outlook.office365.com` | Use App Password |
+| **Outlook / Office 365** | `outlook.office365.com` | Microsoft no longer accepts passwords for IMAP. Open a ticket and we'll help you move. |
 | **Hostinger** | `imap.hostinger.com` | Standard Password |
 | **Serververse** | `mail.serververs.com` | Standard Password |
 

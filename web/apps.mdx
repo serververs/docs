@@ -69,7 +69,7 @@ Run any public image from Docker Hub, GitHub Container Registry or another regis
 
 - The image must **listen on the port in `PORT`**: we can't map another port.
 - It runs **without root** and without extra system permissions. Images made for Heroku, Google Cloud Run or Fly.io usually work as they are; images that need root or port 80 don't.
-- The image's own start command is used. Settings go in environment variables (open a ticket to add them for now).
+- The image's own start command is used. Add its settings as [environment variables](/web/tools#environment-variables) in the site's **Settings** tab.
 
 <Info>
   Not sure which type fits? Pick **PHP website** or **Node.js app**; you can upload anything over SFTP and run commands in the [Terminal](/web/terminal).

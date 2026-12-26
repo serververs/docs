@@ -98,7 +98,7 @@ A staging copy doesn't count towards your plan's site limit. Delete it from its 
 The scan doesn't change anything by itself.
 
 - **Quarantine:** backdoor-like files and PHP files in uploads can be moved to quarantine: tick them, or quarantine them all. They're moved out of the site where they can't run, and **In quarantine** lists them with **Put back** and **Delete permanently**. If the site breaks after a quarantine, put the file back.
-- **Scan every night:** runs between 2 and 5 AM IST. The site's owners and admins get an email when a new backdoor-like file or PHP file in uploads appears, not for files already reported.
+- **Scan every night:** runs between 2 and 5 AM IST. You get an email when a new backdoor-like file or PHP file in uploads appears, not for files already reported.
 
 Not sure about a file? Restore it from a backup (**Backups → Files…**) or open a ticket.
 
@@ -118,8 +118,6 @@ Open the site's **Settings** tab to add keys, tokens and settings your code read
 - **Save and restart** applies them: the site restarts in a few seconds.
 - Staging copies get the same variables as the site they were copied from.
 - The panel sets `PORT`, `HOST`, `SITE_DOMAIN` and, when the site has a database, `DB_HOST`, `DB_NAME`, `DB_USER` and `DB_PASSWORD`. Those names can't be changed here.
-
-Developers, admins and owners can see and change the variables; viewers can't.
 
 <Tip>
   A `.env` file in your project still works for frameworks that read one (Laravel, dotenv). Variables set in the panel are better for secrets, because they never end up in your files, backups of your code or your Git repository.
